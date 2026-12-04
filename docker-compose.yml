@@ -1,0 +1,54 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: medcenter-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: medcenter_root_dev
+      MYSQL_DATABASE: medcenter
+      MYSQL_USER: medcenter
+      MYSQL_PASSWORD: medcenter_dev
+      TZ: Europe/Athens
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    ports:
+      - "3307:3306"
+    volumes:
+      - medcenter_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-umedcenter", "-pmedcenter_dev"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Express + Socket.IO API. Creates the schema and demo data on first start.
+  api:
+    build: ./server
+    container_name: medcenter-api
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      PORT: 4000
+      CLIENT_ORIGIN: http://localhost:8080
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: medcenter
+      DB_PASSWORD: medcenter_dev
+      DB_NAME: medcenter
+      # demo value — use a long random secret in any real deployment
+      JWT_SECRET: docker-demo-secret-change-me
+      TZ: Europe/Athens
+
+  # React build served by nginx, which also proxies /api and /socket.io to the api
+  web:
+    build: ./client
+    container_name: medcenter-web
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "8080:80"
+
+volumes:
+  medcenter_data:

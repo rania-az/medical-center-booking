@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<title>MediCare Plus: Παρουσίαση project</title>
+<style>
+  @page { size: A4; margin: 16mm 16mm 16mm 16mm; }
+  :root { --brand: #0f6e85; --brand-dark: #0b4f60; --ink: #0f172a; --muted: #475569; --line: #e2e8f0; --soft: #f1f7f9; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", "Inter", Arial, sans-serif; color: var(--ink); font-size: 10.5pt; line-height: 1.5; margin: 0; }
+  h1, h2, h3 { margin: 0; line-height: 1.2; }
+  h2 { font-size: 15pt; color: var(--brand-dark); margin: 0 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--brand); }
+  h3 { font-size: 11pt; margin-bottom: 4px; }
+  p { margin: 0 0 8px; }
+  section { margin-bottom: 18px; break-inside: avoid; }
+  .page-break { break-before: page; }
+
+  /* cover */
+  .cover { background: linear-gradient(135deg, #0b4f60, #12819b); color: #fff; border-radius: 14px; padding: 24px 30px; margin-bottom: 18px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 13pt; }
+  .logo span.mark { width: 34px; height: 34px; border-radius: 9px; background: #fff; color: var(--brand); display: grid; place-items: center; font-size: 22pt; line-height: 1; }
+  .cover h1 { font-size: 24pt; margin: 18px 0 8px; }
+  .cover p { font-size: 11.5pt; opacity: .92; max-width: 150mm; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .chip { background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 3px 10px; font-size: 9pt; font-weight: 600; }
+
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: #fff; }
+  .card .icon { font-size: 16pt; }
+  .card ul { margin: 4px 0 0; padding-left: 16px; }
+  .card li { margin-bottom: 3px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 9.8pt; }
+  th { text-align: left; background: var(--soft); color: var(--brand-dark); padding: 7px 9px; border-bottom: 2px solid var(--brand); }
+  td { padding: 7px 9px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td:first-child { font-weight: 600; white-space: nowrap; }
+  td.tech { font-weight: 600; color: var(--brand-dark); white-space: nowrap; }
+
+  .highlight { background: var(--soft); border-left: 4px solid var(--brand); border-radius: 0 10px 10px 0; padding: 10px 14px; margin-bottom: 10px; break-inside: avoid; }
+  .shot { display: block; width: 100%; height: 270px; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 10px; }
+  .shot.tall { height: 400px; }
+  figure { margin: 0 0 10px; break-inside: avoid; }
+  figcaption { font-size: 9pt; color: var(--muted); margin-top: 4px; text-align: center; }
+  code { font-family: Consolas, monospace; background: #f1f5f9; border-radius: 4px; padding: 1px 5px; font-size: 9.5pt; }
+  .cmd { font-family: Consolas, monospace; background: var(--ink); color: #e2e8f0; border-radius: 8px; padding: 10px 14px; font-size: 10pt; margin: 6px 0 8px; }
+  .muted { color: var(--muted); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  footer { margin-top: 14px; font-size: 9pt; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="logo"><span class="mark">+</span> MediCare Plus</div>
+  <h1>Σύστημα κράτησης ραντεβού για ιατρικό κέντρο</h1>
+  <p>Full-stack web εφαρμογή όπου οι ασθενείς κλείνουν ραντεβού online, οι ιατροί διαχειρίζονται το πρόγραμμα και τον φάκελο των ασθενών τους, και η γραμματεία κλείνει ραντεβού επιτόπου. Όλα ενημερώνονται σε πραγματικό χρόνο.</p>
+  <div class="chips">
+    <span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Node.js / Express</span>
+    <span class="chip">MySQL</span><span class="chip">Socket.IO</span><span class="chip">Tailwind CSS</span><span class="chip">Docker</span>
+  </div>
+</div>
+
+<section>
+  <h2>Τι κάνει η εφαρμογή</h2>
+  <div class="grid3">
+    <div class="card">
+      <div class="icon">👤</div>
+      <h3>Ασθενής</h3>
+      <ul>
+        <li>Εγγραφή και σύνδεση</li>
+        <li>Επιλογή ειδικότητας, μετά ιατρού, μετά ημέρας και ώρας</li>
+        <li>Ερωτηματολόγιο ιστορικού υγείας</li>
+        <li>Προβολή και ακύρωση ραντεβού</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="icon">🩺</div>
+      <h3>Ιατρός</h3>
+      <ul>
+        <li>Εβδομαδιαίο και μηνιαίο πρόγραμμα</li>
+        <li>Φάκελος ασθενή με το ιστορικό του</li>
+        <li>Προσθήκη σημειώσεων μετά από κάθε επίσκεψη</li>
+        <li>Ωράριο, διάρκεια ραντεβού, ημέρες απουσίας</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="icon">🗂️</div>
+      <h3>Γραμματεία</h3>
+      <ul>
+        <li>Όλα τα ραντεβού της ημέρας</li>
+        <li>Κλείσιμο ραντεβού επιτόπου ή τηλεφωνικά</li>
+        <li>Ασθενείς χωρίς online λογαριασμό</li>
+        <li>Ειδοποίηση για ιατρούς που απουσιάζουν</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<figure>
+  <img class="shot" src="img/doctor.png" alt="Σελίδα ιατρού με ημερολόγιο διαθεσιμότητας">
+  <figcaption>Το προφίλ ιατρού με το ζωντανό ημερολόγιο διαθεσιμότητας. Οι κλεισμένες ώρες εμφανίζονται διαγραμμένες.</figcaption>
+</figure>
+
+<section class="page-break">
+  <h2>Τεχνολογίες και γιατί τις επιλέξαμε</h2>
+  <table>
+    <tr><th style="width:24%">Τεχνολογία</th><th>Γιατί</th></tr>
+    <tr><td class="tech">React + TypeScript</td><td>Η πιο διαδεδομένη βιβλιοθήκη για web εφαρμογές. Το TypeScript εντοπίζει λάθη πριν τρέξει ο κώδικας και κάνει τον κώδικα πιο κατανοητό.</td></tr>
+    <tr><td class="tech">Vite</td><td>Γρήγορο εργαλείο ανάπτυξης: οι αλλαγές φαίνονται αμέσως στον browser.</td></tr>
+    <tr><td class="tech">Tailwind CSS</td><td>Μοντέρνο, καθαρό και ενιαίο design χωρίς μεγάλα αρχεία CSS. Λειτουργεί σωστά σε κινητό, tablet και υπολογιστή.</td></tr>
+    <tr><td class="tech">Node.js + Express</td><td>Ο server γράφεται στην ίδια γλώσσα (TypeScript) με το frontend, άρα ένας κοινός τρόπος σκέψης σε όλο το project.</td></tr>
+    <tr><td class="tech">MySQL</td><td>Σχεσιακή βάση δεδομένων, ιδανική για δομημένα δεδομένα με σχέσεις: ιατροί, ασθενείς, ραντεβού. Υποστηρίζει transactions που χρειάζονται για ασφαλείς κρατήσεις.</td></tr>
+    <tr><td class="tech">Socket.IO</td><td>Επικοινωνία σε πραγματικό χρόνο (WebSockets). Μόλις κλειστεί ένα ραντεβού, η ώρα εξαφανίζεται αμέσως από όλες τις ανοιχτές οθόνες.</td></tr>
+    <tr><td class="tech">JWT + bcrypt</td><td>Ασφαλής σύνδεση χρηστών. Οι κωδικοί αποθηκεύονται κρυπτογραφημένοι (hash), ποτέ σε απλό κείμενο.</td></tr>
+    <tr><td class="tech">Zod</td><td>Ελέγχει ότι κάθε δεδομένο που φτάνει στον server είναι έγκυρο (π.χ. σωστή ημερομηνία, υποχρεωτικά πεδία).</td></tr>
+    <tr><td class="tech">react-i18next</td><td>Δίγλωσσο περιβάλλον Ελληνικά / Αγγλικά με ένα κλικ.</td></tr>
+    <tr><td class="tech">Docker</td><td>Όλη η εφαρμογή (βάση, server, site) ξεκινά με μία εντολή, σε οποιονδήποτε υπολογιστή (Windows, Mac, Linux).</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Αρχιτεκτονική με μια ματιά</h2>
+  <p><b>Browser (React)</b> → στέλνει αιτήματα στο <b>API (Express)</b> → το API διαβάζει και γράφει στη <b>βάση (MySQL)</b>.<br>
+  Όταν αλλάζει κάτι (νέο ή ακυρωμένο ραντεβού), το API ειδοποιεί αμέσως όλους τους συνδεδεμένους χρήστες μέσω <b>Socket.IO</b>.</p>
+</section>
+
+<section>
+  <h2 class="page-break" style="padding-top:0">Τα πιο ενδιαφέροντα τεχνικά σημεία</h2>
+  <div class="highlight">
+    <h3>🔒 Καμία διπλοκράτηση</h3>
+    Αν δύο άτομα πατήσουν την ίδια ώρα ταυτόχρονα, μόνο ένα ραντεβού περνά. Υπάρχουν τρεις δικλίδες:
+    <ul style="margin:4px 0 0; padding-left:18px">
+      <li>transaction με κλείδωμα στη βάση,</li>
+      <li>περιορισμός <code>UNIQUE</code> στη βάση δεδομένων,</li>
+      <li>άμεση ενημέρωση όλων των οθονών.</li>
+    </ul>
+  </div>
+  <div class="highlight">
+    <h3>⚡ Ενημέρωση σε πραγματικό χρόνο</h3>
+    Όταν η γραμματεία κλείνει ραντεβού, ο ασθενής που κοιτάζει το ημερολόγιο το βλέπει αμέσως, χωρίς ανανέωση σελίδας. Το ίδιο ισχύει για το πρόγραμμα του ιατρού.
+  </div>
+  <div class="highlight">
+    <h3>🩺 Ιστορικό υγείας με σαφείς ρόλους</h3>
+    Ο νέος ασθενής συμπληρώνει ερωτηματολόγιο. Ο ιατρός το βλέπει πριν από το ραντεβού και προσθέτει σημειώσεις μετά από κάθε επίσκεψη. Ο ασθενής δεν μπορεί να αλλάξει ή να σβήσει τις εγγραφές του ιατρού.
+  </div>
+  <div class="highlight">
+    <h3>🛡️ Δικαιώματα ανά ρόλο</h3>
+    <ul style="margin:4px 0 0; padding-left:18px">
+      <li>Ο ιατρός βλέπει τον φάκελο μόνο των δικών του ασθενών.</li>
+      <li>Η γραμματεία βλέπει στοιχεία επικοινωνίας, όχι ιατρικό ιστορικό.</li>
+      <li>Οι κανόνες ελέγχονται στον server, όχι μόνο στην οθόνη.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Πώς δοκιμάζεται</h2>
+  <div class="two">
+    <div>
+      <p>Χρειάζεται μόνο <b>Docker Desktop</b>. Στον φάκελο του project:</p>
+      <div class="cmd">docker compose up --build</div>
+      <p>Μετά ανοίγετε το <b>http://localhost:8080</b>. Η βάση και τα demo δεδομένα δημιουργούνται αυτόματα.</p>
+    </div>
+    <div>
+      <p><b>Demo λογαριασμοί</b> (κωδικός <code>Demo1234!</code>):</p>
+      <table>
+        <tr><td>Ασθενής</td><td>patient@demo.gr</td></tr>
+        <tr><td>Ιατρός</td><td>g.papadopoulos@medcenter.gr</td></tr>
+        <tr><td>Γραμματεία</td><td>reception@medcenter.gr</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="page-break">
+  <h2>Στιγμιότυπα</h2>
+  <figure>
+    <img class="shot tall" src="img/home.png" alt="Αρχική σελίδα">
+    <figcaption>Αρχική σελίδα</figcaption>
+  </figure>
+  <figure>
+    <img class="shot tall" src="img/specialty.png" alt="Ειδικότητες">
+    <figcaption>Επιλογή ειδικότητας (8 ειδικότητες, 24 ιατροί στα demo δεδομένα)</figcaption>
+  </figure>
+</section>
+
+<footer>MediCare Plus · Portfolio project · React · Node.js · TypeScript · MySQL · Socket.IO · Docker</footer>
+</body>
+</html>
